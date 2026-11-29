@@ -23,16 +23,16 @@
 - Explicitly distinguish measured facts (logs, stack traces, query plans) from causal hypotheses. Mark unverified assumptions as assumptions--especially for untestable hypotheses.
 
 ## Conventions and tooling
-- verify that this codebase is following modern linux conventions and note any Unix/POSIX irregularities
+- verify that this codebase is following modern linux conventions (XDG base directories, signal handling, exit codes, path/permission handling, POSIX shell/filesystem assumptions) and note any Unix/POSIX irregularities
 - Lets get `make lint` passing by strictly following linting recommendations. don't add ignores or modify lint config
 
 ## Documentation and technical writing
-- Remove any change-oriented phrasing in *.md documentation as stable present-tense behavior.
+- Rewrite transitional/future phrasing ("will", "now", "previously") into present-tense behavior.
 - If the documentation is too verbose, rewrite .md to be better technical writing but don't get too crazy.
-- In general, try to keep things concise and tidy.
+- In general, keep things concise and tidy: no dead links, no stale commands, no walls of prose where a short list or table is clearer.
 - Adhere the documentation and application interfaces to the ADS-STE100 standard. Ensure confusing or duplicated synonyms are not distinct before conflating / coalescing. But don't add a definition or terms section literally to the document.
 - Remove repetitive bold lead-ins. Use bold only for key metrics, comparisons, and meaningful emphasis.
-- Only use simpler words when they fit. Do not needlessly churn text.
+- Do not needlessly churn text: only edit sentences touched for clarity or accuracy; do not rewrite uninvolved paragraphs for style.
 
 ## Planning
 - Break down these tasks into user decision artifact plans where structural changes happen first. Include context for a future agent as each plan will be executed independently
