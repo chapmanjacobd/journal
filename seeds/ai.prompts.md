@@ -35,4 +35,4 @@
 - Do not needlessly churn text: only edit sentences touched for clarity or accuracy; do not rewrite uninvolved paragraphs for style.
 
 ## Planning
-- Break down these tasks into user decision artifact plans where structural changes happen first. Include context for a future agent as each plan will be executed independently
+- Break down these tasks into user decision artifact plans where structural changes happen first. Include context for a future agent in each plan as they will be executed independently
