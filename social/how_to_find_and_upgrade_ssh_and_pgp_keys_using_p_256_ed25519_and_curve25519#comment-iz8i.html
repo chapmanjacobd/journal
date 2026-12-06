@@ -1,0 +1,11 @@
+
+<blockquote>
+<p>dangerous in the case where clients are stuck on old versions, can lose access to SSH in that case</p>
+</blockquote>
+<p>You could set the options on the SSH client side instead. That seems a bit safer on some ways (if it is difficult to fix sshd config) though it won't help in a multi-user context.</p>
+<pre><code>~/.ssh/config
+
+Host *
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
+</code></pre>
+
