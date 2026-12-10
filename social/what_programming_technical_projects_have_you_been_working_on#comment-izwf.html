@@ -1,0 +1,62 @@
+
+<p>Over the past couple weeks I've been having AI smooth over and modernize various configuration files on my computer. The changes have been altogether small but lots of incremental upgrades: My IPv6 config is now more sane, my terminal colors are slightly more legible and match my phone's termux colors a bit more, my mpv config has fewer <a href="https://github.com/chapmanjacobd/computer/commits/main/.config/mpv/scripts">dead config lines</a>, my tmux config now has <a href="https://github.com/chapmanjacobd/computer/commits/main/.config/tmux">draggable window tabs</a>, when I run a command on my phone over SSH it grabs my phone's clipboard instead of the system's <a href="https://github.com/chapmanjacobd/computer/blob/main/bin/cb">depending on which tmux client most recently sent input</a>, I no longer think explicitly very much about worktree locations and it's <a href="https://github.com/chapmanjacobd/computer/commit/ab19a31046c9c4900200dbfbc06cef4cafbfb305#diff-4094ac0b8954d42f7435707c1f5230d27cc9bcb2208fde912a805a5d6a5422c2">easy to recover from a weird state</a>... it isn't life-changing but it's been pretty good to have things a bit tidier. Like getting a haircut.</p>
+<hr/>
+<p>One interesting project that I stumbled unto this week was <a href="https://github.com/antonmedv/howto">antonmedv/howto</a> and the only part I didn't really like about it is needing to set API_KEYS. API keys kinda feel cringe. SaaS vibes. So I made a version uses local AI non-generative models: <a href="https://github.com/chapmanjacobd/how">chapmanjacobd/how</a>. It's pretty cool how fast and minimal it is. I don't want to hype it up too much so I'll also say that it kinda sucks--which is also true. Still, it's easy to tweak it so I'll chip at it every now and then and see if it can be incrementally better to the point that I use it myself when I forget the name of a command or how to run something.</p>
+<pre><code>$ how print
+# lpr — Print multiple copies to a specific printer
+lpr -# {{count}} -P {{printer}} {{path}}
+</code></pre>
+<hr/>
+<p>A few other interesting things that I hacked on last week / this week which I haven't mentioned here yet:</p>
+<p>I like fish shell's <code>type</code> command but it looses its edge when the program is an actual script and not a fish function so I requisitioned a replacement and it is actually pretty nice. It comes in two parts: <a href="https://github.com/chapmanjacobd/computer/blob/main/.config/fish/functions/type.fish">type.fish</a> and <a href="https://github.com/chapmanjacobd/computer/blob/main/bin/cmd.info">cmd.info</a>. It looks like this:</p>
+<pre><code>$ type go
+go
+  path     /usr/local/go/bin/go
+  type     ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, Go \
+               BuildID=NgPjT0Ybkb...16702f3b218d4b3a, not stripped
+  size     16.5 MiB
+  version  go1.27.4
+</code></pre>
+<p>So even for commands that are installed by the user we can still glean a lot of information about the command which is really useful without futzing around manually with <code>go -V</code> or <code>go -version</code> or <code>go version</code>. Etc. Each program does it differently so it's refreshing to just run one thing and have the computer figure out where a program came from. A few more examples:</p>
+<pre><code>$ type dnf
+dnf
+  path       /usr/bin/dnf
+  link       dnf5
+  real path  /usr/bin/dnf5
+  type       symbolic link to dnf5
+  size       1.7 MiB
+  package    dnf5 5.4.9.0-1.fc45
+  version    dnf5 version 5.4.9.0
+</code></pre>
+<pre><code>$ type type
+type is a function with definition
+# Defined in /home/xk/.config/fish/functions/type.fish @ line 2
+function type --description 'Describe a command (cmd.info for files)'
+    # Command substitution captures stdout, so only decorate terminal output.
+    if not status --is-interactive; or not isatty stdout
+        builtin type $argv
+        return
+    end
+...
+</code></pre>
+<pre><code>$ type tilesets
+tilesets
+  path         /home/xk/.local/bin/tilesets
+  type         Python script, ASCII text executable
+  size         414 B
+  interpreter  python3
+  origin       user install
+  source:
+#!/usr/bin/python3
+# EASY-INSTALL-ENTRY-SCRIPT: 'tilesets-cli==0.3.3.dev0','console_scripts','tilesets'
+__requires__ = 'tilesets-cli==0.3.3.dev0'
+import re
+import sys
+from pkg_resources import load_entry_point
+...
+</code></pre>
+<p>It is somewhat beautiful, no? I really like it.</p>
+<p>Three more things. I've long used <code>arp -n</code> even though I've found it to be somewhat inadequate. A few months ago I started learning more about networking and switched to using <code>ip -4 neigh show</code> and it's definitely better in some ways but yesterday I finally broke down and asked an LLM to find something better and it came up with <a href="https://github.com/chapmanjacobd/computer/blob/main/bin/neigh">bin/neigh</a> and it feels like something that is actually pretty usable--even more usable than <a href="https://github.com/ramonvermeulen/whosthere">ramonvermeulen/whosthere</a>. It isn't generalized for everyone's uses but I'm pretty happy with it.</p>
+<p>Another interesting thing I saw an LLM do is connect to a WiFi AP to access a device behind it when the 192.168.x.x address went down so I asked it to script up what it did: <a href="https://github.com/chapmanjacobd/computer/blob/main/bin/wifi-ap">bin/wifi-ap</a>. Pretty interesting to read! Of course, it seems pretty obvious that this is entirely possible to do but I wouldn't have personally thought to do it. I don't have a CCNA. But it also seems a bit intensive... like these systems are right there but they're not talking to each other but they actually could be. Of course it's not free and probably not cheap to establish arbitrary connections to any wireless signal but it does make me think about our collective culture of closed-offedness! /s Or not? tl;dr telehack.com</p>
+<p>The final thing I'll close this out with is <a href="https://github.com/chapmanjacobd/computer/blob/main/bin/git-review">bin/git-review</a> which follows the theme of <code>bin/git-*</code> commands that I shared last week. This one basically combines ideas from <a href="https://github.com/chapmanjacobd/computer/blob/main/bin/git-edit">bin/git-edit</a> and <a href="https://github.com/chapmanjacobd/computer/blob/main/bin/git-push-until">bin/git-push-until</a>. It treats unpushed commits as a queue and then it helps one do a final review before pushing commits up. I've been using less and less of the worktree and more and more of the git index. I'm probably overusing the git index. But in some ways the filesystem has lost all meaning and I only read and write patches now...</p>
+
