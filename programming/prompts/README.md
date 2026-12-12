@@ -1,6 +1,6 @@
 # AI Prompts
 
-- use ~/j/programming/prompts/README.md to decide what to improve in this repo and start subagents to do that
+- Read `~/j/programming/prompts/README.md` and inspect the current repository state (files, recent commits/diffs, conventions, and open issues or TODOs) to propose targeted improvements. Present your proposed changes to the user—including specific target files, planned edits, trade-offs or edge cases, and any ambiguity—and ask for explicit approval before making edits. Once approved, delegate independent or parallelizable tasks to subagents with clear scopes, file ownership, and acceptance criteria, then review and verify their output against the repo before finishing.
 
 ## Code review
 - Scan the repo for any confusing logic or things that don't seem quite right
