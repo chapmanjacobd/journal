@@ -25,7 +25,7 @@
 - Explicitly distinguish measured facts (logs, stack traces, query plans) from causal hypotheses. Mark unverified assumptions as assumptions--especially for untestable hypotheses.
 
 ## Conventions and tooling
-- verify that this codebase is following modern linux conventions (XDG base directories, signal handling, exit codes, path/permission handling, POSIX shell/filesystem assumptions) and note any Unix/POSIX irregularities
+- Verify that this codebase is following modern linux conventions (XDG base directories, signal handling, exit codes, path/permission handling, POSIX shell/filesystem assumptions) and note any Unix/POSIX irregularities
 - Lets get `make lint` passing by strictly following linting recommendations. don't add ignores or modify lint config
 
 ## Documentation and technical writing
@@ -39,3 +39,4 @@
 
 ## Planning
 - Break down these tasks into user decision artifact plans where structural changes happen first. Include context for a future agent in each plan as they will be executed independently
+- Inspect the current worktree, repository plans/docs, and recent history, then report concrete simplifications, contradictions, and decisions that are blocking or worth resolving.
