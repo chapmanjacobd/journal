@@ -1,5 +1,7 @@
 # AI Prompts
 
+- use ~/j/programming/prompts/README.md to decide what to improve in this repo and start subagents to do that
+
 ## Code review
 - Scan the repo for any confusing logic or things that don't seem quite right
 - Check for unfinished scaffolding beyond simple TODO checks; and any incomplete, contradictory, or redundant features. Any blocking ambiguities?
