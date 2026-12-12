@@ -36,6 +36,7 @@
 - Remove repetitive bold lead-ins. Use bold only for key metrics, comparisons, and meaningful emphasis.
 - Do not needlessly churn text: only edit sentences touched for clarity or accuracy; do not rewrite uninvolved paragraphs for style.
 - Split up paragraphs to be up to fifty words or so and up to 100 words if the paragraph does not naturally split
+- Prefer long options over short options so that extra code comments are not needed
 
 ## Planning
 - Break down these tasks into user decision artifact plans where structural changes happen first. Include context for a future agent in each plan as they will be executed independently
