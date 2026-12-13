@@ -57,12 +57,12 @@ Understanding the root cause helps you diagnose and prevent it:
   * A `VERIFIED` pill next to an internal system logo.
   * `LIVE`, `SYNCED`, or `SYSTEM READY` badges on static pages.
 * **Why it happens:** The LLM's training data is packed with SaaS landing pages showcasing simulated dashboards.
-* **The Fix:** Badges are for **exceptional state changes** (e.g., `DISCONNECTED`, `ERROR`, `SYNCING (3 items left)`). If a state is normal and perpetual, do not display a badge. Never animate a badge unless it represents an in-flight background process.
+* **The Fix:** Badges should earn their space by conveying an **exceptional, changing, or otherwise meaningful state** (e.g., `DISCONNECTED`, `ERROR`, `SYNCING (3 items left)`). If a state is normal and perpetual, do not display a badge just to decorate the interface. Do not animate a badge by default; animate it only when the motion communicates a meaningful in-flight or changing state.
 
 ### Smell 4: The Generic Purple / Aurora Monoculture
 * **The Smell:** An unprovoked `#6366f1` / `#8b5cf6` indigo/violet primary button, 135° diagonal gradients, and giant blurry gradient "aurora" blobs in the background.
 * **Why it happens:** It is the single most over-represented color scheme in modern template libraries.
-* **The Fix:** Ground your palette. Use high-contrast neutrals with a single, deliberate, brand-specific accent color. Never use a gradient where a flat, confident solid color works better.
+* **The Fix:** Ground your palette. Use high-contrast neutrals with a single, deliberate, brand-specific accent color. Prefer a flat, confident solid color when it works; reserve gradients for a clear brand, hierarchy, or state purpose.
 
 ### Smell 5: "Fingernail" Cards & Card Inception
 * **The Smell:** Cards featuring a curved notch or colored pill tab sticking out of the top edge ("fingernails"), or nesting cards inside cards inside cards inside a `repeat(auto-fit, minmax(280px, 1fr))` grid.
@@ -75,7 +75,7 @@ Understanding the root cause helps you diagnose and prevent it:
   * `✨ Smart Workflows`
   * `💡 Pro Tip`
 * **Why it happens:** LLMs reach for emojis as a zero-dependency shorthand for iconography.
-* **The Fix:** Ban emojis in UI controls and headings entirely. If an action or navigation item needs an icon, use a consistent, single-weight icon set (e.g., Lucide, Phosphor, Heroicons) and ensure the icon adds clarity, not just color.
+* **The Fix:** Avoid emojis in UI controls and headings when they are merely decorative. Meaningful status, established brand expression, and user-authored content can justify them; do not use them as a substitute for clarity. If an action or navigation item needs an icon, use a consistent, single-weight icon set (e.g., Lucide, Phosphor, Heroicons) and ensure the icon adds clarity, not just color.
 
 ### Smell 7: Performative Marketing Copy ("Study-Group Slop")
 * **The Smell:** Every screen reads like an insecure startup landing page:
@@ -105,15 +105,28 @@ Understanding the root cause helps you diagnose and prevent it:
 
 ---
 
-## 4. The Filmmaker's Rulebook: Quick Checklist
+## 4. The Functional Baseline
+
+Before polishing, make the interface work in ordinary conditions. This is not a full accessibility standard; it is the floor that keeps visual restraint from becoming friction. Apply the motivated-move principle to behavior as well as appearance: every state and interaction should tell the user what happened, where focus is, or what to do next.
+
+* **Keyboard and focus:** Every actionable control works with a keyboard, and focus remains visible and logically ordered. Do not make a visual flourish the only way to discover state or action.
+* **Contrast and reading:** Text, controls, and status indicators remain readable against their backgrounds at normal sizes. Do not trade legibility for a softer palette, gradient, or translucent effect.
+* **Reduced motion:** Respect a reduced-motion preference. Keep essential transitions understandable, but remove or simplify decorative movement.
+* **Loading, empty, and error states:** Show what is happening, what is absent, or what went wrong, with a useful next step. Do not leave a blank panel or a spinner to carry the explanation.
+* **Responsive behavior:** Preserve hierarchy and task completion across narrow and wide layouts. Reflow, wrap, or simplify before content becomes clipped, crowded, or impossible to operate.
+* **Action feedback:** After an action, make the result clear—success, failure, progress, or no change. Feedback should be timely and proportionate, not another badge or animation added for show.
+
+---
+
+## 5. The Filmmaker's Rulebook: Quick Checklist
 
 Before shipping any UI screen or component, run it through this audit:
 
 | Check | Pass Condition | Red Flag |
 | :--- | :--- | :--- |
-| **Motivation** | Every animation, gradient, and border exists to communicate state or hierarchy. | "It looked too plain without it." |
+| **Motivation** | Every animation, gradient, and border exists to communicate state, hierarchy, or a clear purpose. | "It looked too plain without it." |
 | **Eyebrows** | Monospace tags and numbers are only used for genuine terminal output or serial numbers. | `01 // OVERVIEW - ACTIVE` above an H2. |
-| **Telemetry** | Badges and status pills only appear for dynamic, critical, or non-default states. | Pulsing green dots on static things; `Verified` badges on internal apps. |
+| **Telemetry** | Badges and status pills only appear for dynamic, critical, non-default, or otherwise meaningful states. | Pulsing green dots on static things; `Verified` badges on internal apps. |
 | **Leakage** | User-facing copy discusses the user's task, not the developer's tech stack or prompt history. | *"Processed client-side in browser"* or *"Built with modern React hooks"*. |
 | **Copy Voice** | Direct, plain-spoken, functional nouns and verbs. | *Elevate, Unleash, Supercharge, Seamless, Intuitive, Empower*. |
 | **Containers** | Whitespace and type contrast structure the layout. | 12 identical rounded bordered cards on a rigid grid. |
@@ -121,7 +134,7 @@ Before shipping any UI screen or component, run it through this audit:
 
 ---
 
-## 5. Summary Rule
+## 6. Summary Rule
 
 > **If a design choice only exists to announce that the creator knew how to make it, delete it.**
 > 
