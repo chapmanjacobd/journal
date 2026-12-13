@@ -5,7 +5,7 @@
 ## Code review
 - Scan the repo for any confusing logic or things that don't seem quite right
 - Check for unfinished scaffolding beyond simple TODO checks; and any incomplete, contradictory, or redundant features. Any blocking ambiguities?
-- Can we simplify anything by removing compatability guarantees? we have a small number of users so far so migration and compat aren't important yet.
+- Can we simplify anything by removing compatibility guarantees? we have a small number of users so far so migration and compat aren't important yet.
 - which of the following critiques are valid?
 - Do a PR review of git show HEAD
 
@@ -18,7 +18,7 @@
 - play around with this site in playwright Firefox (Gecko) and note any bugs or strange behavior.
 - play around with this site in playwright WebKit and note any bugs or strange behavior.
 - play around with this in the android emulator and note any bugs or strange behavior.
-- Take a look at the workflow tests and other tests to see where there are gaps in UX (eg. a common task requiring more than 2 CLI commands); as well as duplicated functionality (ignore different names for things--like if there's two different commands but they both have the same type signature). Identify candidates for subcommand merging or core API refactoring. reverse compatibility is not needed anywhere at this time as everything is alpha.
+- Take a look at the workflow tests and other tests to see where there are gaps in UX (eg. a common task requiring more than 2 CLI commands); as well as duplicated functionality (ignore different names for things--like if there's two different commands but they both have the same type signature). Identify candidates for subcommand merging or core API refactoring. backward compatibility is not needed anywhere at this time as everything is alpha.
 - aggregate the most common (with at least repeat qty >5) lines in journalctl from the last 25 hours.
 - If deleting the feature would not fail the test, the test is decoration. Delete the test instead.
 - Good tests have an aspect of falsifiability. A fix without a prior failing state is an unverified guess.
