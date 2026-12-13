@@ -1,6 +1,6 @@
 # AI Prompts
 
-- Read `~/j/programming/prompts/README.md` and inspect the current repository state (sample ten random files) to propose targeted improvements. Present your proposed changes to the user—including specific target files, planned edits, trade-offs or edge cases, and any ambiguity—and ask for explicit approval before making edits. Once approved, delegate independent or parallelizable tasks to subagents with clear scopes, file ownership, and acceptance criteria, then review and verify their output against the repo before finishing.
+- Read `~/j/programming/prompts/README.md` and inspect the current repository state (sample up to ten random files) to propose targeted improvements. Present your proposed changes to the user—including specific target files, planned edits, trade-offs or edge cases, and any ambiguity—and ask for explicit approval before making edits. Once approved, delegate independent or parallelizable tasks to subagents with clear scopes, file ownership, and acceptance criteria, then review and verify their output against the repo before finishing.
 
 ## Code review
 - Scan the repo for any confusing logic or things that don't seem quite right
