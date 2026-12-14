@@ -1,3 +1,4 @@
+https://github.com/pyinfra-dev/pyinfra
 https://github.com/surge-synthesizer/surge
 https://github.com/deuxfleurs-org/garage
 https://github.com/Kim-Ai-gpu/wtable-lm
