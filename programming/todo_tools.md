@@ -1,3 +1,4 @@
+https://packages.fedoraproject.org/pkgs/bootc/system-reinstall-bootc/
 https://github.com/1612elphi/kirby-grimoire
 https://github.com/pyinfra-dev/pyinfra
 https://github.com/surge-synthesizer/surge
