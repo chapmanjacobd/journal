@@ -5,14 +5,15 @@ Unless: it's a documentary about restaurants
 
 (though it would also be interesting to make a documentary about restaurants and not have any scenes shot in a restaurant...)
 
-Keep married people together  
-Show the world how people work through problems.
-
 ## Tension
 
 Increase story tension by showing action and then nothing happening.
 
 Decrease story tension by progressing the story.
+
+## Progression
+
+One person talking means the story is paused but two people interviewing each other makes it seem like plot is progressing.
 
 ## Endings
 
