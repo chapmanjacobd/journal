@@ -8,6 +8,7 @@
 - Can we simplify anything by removing compatibility guarantees? we have a small number of users so far so migration and compat aren't important yet.
 - which of the following critiques are valid?
 - Do a PR review of git show HEAD
+- Fix pre-existing bugs as you work
 
 ## Data and state design
 - Interrogate the data types and schema we plan to use for its performance and data storage costs, as well as any existing data and schema that will be as-of-yet unchanged by our plans.
