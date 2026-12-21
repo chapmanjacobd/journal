@@ -42,3 +42,17 @@ Read `~/j/programming/prompts/README.md`. Inspect the current repository state. 
 ## Planning
 - Break down these tasks into user decision artifact plans where structural changes happen first. Include context for a future agent in each plan as they will be executed independently
 - Inspect the current worktree, repository plans/docs, and recent history, then report concrete simplifications, contradictions, and decisions that are blocking or worth resolving.
+
+## Presentation, readability
+
+- Do a full copyedit pass for clarity, concision, and consistent voice.
+- Do a full technical review and then implement the fixes yourself, not just a list of suggestions.
+- Review for an expert. Flag every claim that is hand-wavy, misleading, or missing an important caveat.
+- Do a transition audit: read the deck top to bottom, flag every abrupt jump, and propose one bridge slide for each gap.
+- Rewrite this deck for a mixed audience: keep the advanced depth but make every section accessible from the first slide of each section.
+- Find concepts introduced before their prerequisites and reorder or add bridge slides.
+- Tighten the opening: make the first 3 slides create a stronger hook and state the promise of the talk.
+- Fact-check every claim. Flag anything overstated or wrong.
+- Audit every slide for text overflow, cramped tables, overly dense code, and inconsistent tagging. Split or simplify.
+- Enforce visual readability and cognitive load limits: max words per slide: 35~45 words, max concepts per slide: 1 core takeaway (supported by up to 3 brief bullet points)
+- Formatting: Use scannable fragments, not full sentences or dense paragraphs. If any slide exceeds these limits, split it into consecutive slides.
