@@ -9,6 +9,7 @@
 - Evaluate each critique in the prompt and mark it valid or invalid.
 - Review `git show HEAD` as a PR.
 - Fix pre-existing bugs you encounter.
+- How can we reduce file interdependency and indirection? Which files are the worst offenders?
 
 ## Data and state design
 - Review planned data types and schemas for performance and storage cost. Include existing schema that the plan leaves unchanged.
