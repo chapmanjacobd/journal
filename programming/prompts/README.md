@@ -1,58 +1,67 @@
 # AI Prompts
 
-Read `~/j/programming/prompts/README.md`. Inspect the current repository state. Run `git sample-files --count=10`. Inspect the listed files and propose targeted improvements related to those files. Present your proposed changes to the user. Include planned edits, trade-offs, edge cases, and any ambiguity. Ask for explicit approval before making edits. Once approved, delegate independent or parallelizable tasks to subagents with clear scopes, file ownership, and acceptance criteria, then review and verify their output against the repo before finishing.
+1. Run `git sample-files --count=10` and inspect the listed files. 2. Propose targeted improvements. For each: planned edit, trade-offs, edge cases, ambiguities. 3. Wait for explicit approval before editing. 4. After approval, delegate independent tasks to subagents with a scope, file ownership, and acceptance criteria. 5. Verify subagent output against the repo before finishing.
 
 ## Code review
-- Scan the repo for any confusing logic or things that don't seem quite right
-- Check for unfinished scaffolding beyond simple TODO checks; and any incomplete, contradictory, or redundant features. Any blocking ambiguities?
-- Can we simplify anything by removing compatibility guarantees? we have a small number of users so far so migration and compat aren't important yet.
-- which of the following critiques are valid?
-- Do a PR review of git show HEAD
-- Fix pre-existing bugs as you work
+- Find confusing logic and anything that looks wrong.
+- Find unfinished scaffolding, contradictions, and redundant features beyond simple TODOs. List blocking ambiguities.
+- Remove compatibility shims where possible. There are few users, so migration is not a concern yet.
+- Evaluate each critique in the prompt and mark it valid or invalid.
+- Review `git show HEAD` as a PR.
+- Fix pre-existing bugs you encounter.
 
 ## Data and state design
-- Interrogate the data types and schema we plan to use for its performance and data storage costs, as well as any existing data and schema that will be as-of-yet unchanged by our plans.
-- Make a decision table for all the states and outputs. Think about possible edge-cases and suggest guarding strategies
+- Review planned data types and schemas for performance and storage cost. Include existing schema that the plan leaves unchanged.
+- Build a decision table covering every state and output. List edge cases and a guard for each.
 
 ## Testing and diagnostics
-- play around with this site in playwright Chromium (Blink) and note any bugs or strange behavior.
-- play around with this site in playwright Firefox (Gecko) and note any bugs or strange behavior.
-- play around with this site in playwright WebKit and note any bugs or strange behavior.
-- play around with this in the android emulator and note any bugs or strange behavior.
-- Take a look at the workflow tests and other tests to see where there are gaps in UX (eg. a common task requiring more than 2 CLI commands); as well as duplicated functionality (ignore different names for things--like if there's two different commands but they both have the same type signature). Identify candidates for subcommand merging or core API refactoring. backward compatibility is not needed anywhere at this time as everything is alpha.
-- aggregate the most common (with at least repeat qty >5) lines in journalctl from the last 25 hours.
-- If deleting the feature would not fail the test, the test is decoration. Delete the test instead.
-- Good tests have an aspect of falsifiability. A fix without a prior failing state is an unverified guess.
-- Explicitly distinguish measured facts (logs, stack traces, query plans) from causal hypotheses. Mark unverified assumptions as assumptions--especially for untestable hypotheses.
+- Exercise the site in Playwright Chromium (Blink). Note bugs and odd behavior per engine.
+- Exercise the site in Playwright Firefox (Gecko). Note bugs and odd behavior per engine.
+- Exercise the site in Playwright WebKit. Note bugs and odd behavior per engine.
+- Exercise the app in the Android emulator. Note bugs and odd behavior.
+- Review workflow and other tests for:
+  - UX gaps: common tasks that take more than 2 CLI commands.
+  - Duplicates: commands with the same type signature, regardless of name.
+  - Candidates for subcommand merging or core API refactoring. Skip backward compatibility; the project is alpha.
+- Summarize journalctl lines from the last 25 hours that repeat more than 5 times.
+- Delete any test that still passes when the feature it covers is removed.
+- Require each fix to have a failing test first.
+- Distinguish between measured facts (logs, stack traces, query plans, etc) and hypotheses (causal claim not yet tested). Mark untestable assumptions as assumptions.
 
 ## Conventions and tooling
-- Verify that this codebase is following modern linux conventions (XDG base directories, signal handling, exit codes, path/permission handling, POSIX shell/filesystem assumptions) and note any Unix/POSIX irregularities
-- Lets get `make lint` passing by strictly following linting recommendations. don't add ignores or modify lint config
+- Check for modern Linux conventions: XDG base directories, signal handling, exit codes, path and permission handling, POSIX shell and filesystem assumptions. List irregularities.
+- Make `make lint` pass by fixing the code to match the linter. Do not add ignores or change lint config.
 
 ## Documentation and technical writing
-- Rewrite transitional/future phrasing ("will", "now", "previously") into present-tense behavior.
-- If the documentation is too verbose, rewrite .md to be better technical writing but don't get too crazy.
-- In general, keep things concise and tidy: no dead links, no stale commands, no walls of prose where a short list or table is clearer.
-- Adhere the documentation and application interfaces to the ADS-STE100 standard. Ensure confusing or duplicated synonyms are not distinct before conflating / coalescing. But don't add a definition or terms section literally to the document.
-- Remove repetitive bold lead-ins. Use bold only for key metrics, comparisons, and meaningful emphasis.
-- Do not needlessly churn text: only edit sentences touched for clarity or accuracy; do not rewrite uninvolved paragraphs for style.
-- Split up paragraphs to be up to fifty words or so and up to 100 words if the paragraph does not naturally split
-- Prefer long options over short options so that extra code comments are not needed
+- Rewrite future or transitional phrasing ("will", "now", "previously") as present-tense behavior.
+- Trim verbose docs. Prefer a short list or table over prose.
+- Remove dead links and stale commands.
+- Align docs and interfaces with ADS-STE100. Merge true synonyms into one term. Do not add a terms section.
+- Remove repeated bold lead-ins. Reserve bold for key metrics and comparisons.
+- Edit only sentences you need to change for clarity or accuracy.
+- Keep paragraphs near 50 words; force split at 100.
+- Prefer long CLI options (`--verbose`, not `-v`) so code needs fewer comments.
 
 ## Planning
-- Break down these tasks into user decision artifact plans where structural changes happen first. Include context for a future agent in each plan as they will be executed independently
-- Inspect the current worktree, repository plans/docs, and recent history, then report concrete simplifications, contradictions, and decisions that are blocking or worth resolving.
+- Split the work into plans. Put structural changes first.
+- Make each plan self-contained so an agent can run it alone: include context, files, and acceptance criteria.
+- Inspect the worktree, plans, docs, and recent history. Report simplifications, contradictions, and blocking decisions.
 
-## Presentation, readability
+## Presentation and slide decks
 
-- Do a full copyedit pass for clarity, concision, and consistent voice.
-- Do a full technical review and then implement the fixes yourself, not just a list of suggestions.
-- Review for an expert. Flag every claim that is hand-wavy, misleading, or missing an important caveat.
-- Do a transition audit: read the deck top to bottom, flag every abrupt jump, and propose one bridge slide for each gap.
-- Rewrite this deck for a mixed audience: keep the advanced depth but make every section accessible from the first slide of each section.
-- Find concepts introduced before their prerequisites and reorder or add bridge slides.
-- Tighten the opening: make the first 3 slides create a stronger hook and state the promise of the talk.
+Copyedit and technically review the deck, then implement the fixes. Do not stop at a list of suggestions.
+
+- Copyedit for clarity, concision, and consistent voice.
+- Review as an expert. Flag claims that are hand-wavy, misleading, or missing a caveat.
 - Fact-check every claim. Flag anything overstated or wrong.
-- Audit every slide for text overflow, cramped tables, overly dense code, and inconsistent tagging. Split or simplify.
-- Enforce visual readability and cognitive load limits: max words per slide: 35~45 words, max concepts per slide: 1 core takeaway (supported by up to 3 brief bullet points)
-- Formatting: Use scannable fragments, not full sentences or dense paragraphs. If any slide exceeds these limits, split it into consecutive slides.
+- Transition audit:
+  - Flag abrupt jumps.
+  - Add one bridge slide per gap.
+  - Move concepts after their prerequisites.
+- Opening: make the first 3 slides hook the audience and state the talk's promise.
+- Audience: keep the advanced depth, and open each section with an accessible summary.
+- Limits per slide:
+  - 35–45 words.
+  - One core takeaway with up to 3 short bullets.
+  - Scannable fragments, not sentences or dense paragraphs.
+- Fix text overflow, cramped tables, dense code, and inconsistent tags. Split any slide that exceeds the limits into consecutive slides.
