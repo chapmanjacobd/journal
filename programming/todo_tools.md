@@ -1,3 +1,5 @@
+https://apps.yunohost.org/
+https://www.zimaspace.com/zimaos/app-store
 https://packages.fedoraproject.org/pkgs/bootc/system-reinstall-bootc/
 https://github.com/1612elphi/kirby-grimoire
 https://github.com/pyinfra-dev/pyinfra
