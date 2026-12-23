@@ -10,7 +10,7 @@
 - Review `git show HEAD` as a PR.
 - Fix pre-existing bugs you encounter.
 - Reduce file interdependency and indirection
-- Check unmerged PRs and git mergr-or-rebase each with their target branch and push any resolved conflicts
+- Run git merge-or-rebase $target_branch for each unmerged PR and then push any resolved conflicts
 
 ## Data and state design
 - Review planned data types and schemas for performance and storage cost. Include existing schema that the plan leaves unchanged.
