@@ -1,3 +1,4 @@
+https://github.com/alphaXiv/OpenResearch
 https://apps.yunohost.org/
 https://www.zimaspace.com/zimaos/app-store
 https://packages.fedoraproject.org/pkgs/bootc/system-reinstall-bootc/
