@@ -1,0 +1,20 @@
+
+<p>os-prober part of grub should have caught it without much trouble. I'd first try to boot from Windows via UEFI/BIOS. Try playing around with this:</p>
+<pre><code>sudo efibootmgr -v
+</code></pre>
+<p>Depending on what you see you might be able to switch to boot Windows by running something like</p>
+<pre><code>sudo efibootmgr -n 0
+reboot
+</code></pre>
+<p>If the boot partition still exists you should be able to identify it in Linux:</p>
+<pre><code>lsblk -o NAME,FSTYPE,MOUNTPOINT,PARTLABEL,UUID
+sudo blkid | grep -i vfat
+</code></pre>
+<p>If you see it just mount it temporarily (it should have an EFI folder in the fs root) and run:</p>
+<pre><code>sudo grub2-mkconfig -o /boot/grub2/grub.cfg
+</code></pre>
+<blockquote>
+<p>never install windows on multi disk systems without physically disconecting all but one</p>
+</blockquote>
+<p>I'm not sure this is the right lesson unless you only want to use UEFI to select the boot device instead of GRUB.</p>
+
