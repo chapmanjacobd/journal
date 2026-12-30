@@ -220,3 +220,7 @@ https://bsky.app/profile/thedoorthedoor.bsky.social/post/3n2zdcrxcm22r
 > There are cathedrals everywhere for those with the eyes to see
 
 https://twitter.com/jordanbpeterson/status/1633882580746653696
+
+> The reason so many people are wrong about AI is that they believe humans have a Secret Third Thing over and above determinism and randomness. So much flows from that.
+
+https://bsky.app/profile/andymasley.bsky.social/post/3n5p6h2knus2k
