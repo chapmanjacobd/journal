@@ -1,3 +1,4 @@
+https://github.com/dbreunig/whenwords
 https://github.com/Hidotu-Labs/AvoryOS
 https://github.com/khromov/gpuix-svelte
 https://github.com/alphaXiv/OpenResearch
